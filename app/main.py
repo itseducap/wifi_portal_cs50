@@ -539,78 +539,87 @@ async def admin_logout(request: Request, user_id: int = Depends(auth_user)):
 
 
 @app.get("/api/leads")
-async def search_fetch(search_term: str | None = Query(default=None, alias="search"), user_id: int = Depends(auth_user)) -> list[dict]:
-    if not user_id:
+async def search_fetch(request: Request, search_term: str | None = Query(default=None, alias="search"), user_id: int = Depends(auth_user)) -> list[dict]:
+    try:
+        # Returns to login page in case of invalid/absent authorization
+        if not user_id:
+            request.session["login_error"] = "Log in again"
+            return RedirectResponse(url="/admin/login", status_code=303)
+        # Normalize query and response
+        json_leads = []
+        if not search_term or search_term.isspace():
+            leads = await select_all(user_id)
+            for lead in leads:
+                lead_dict = dict(lead)
+                json_leads.append(lead_dict)
+            return json_leads
+
+        # Trimmer for external spaces and collapse for internal whitespaces with AI help
+        search_term = " ".join(search_term.split())
+
+        error_len = []
+        # Check lenght
+        if len(search_term) > 100:
+            error_len.append({"error": "over_max_length"})
+            return error_len
+
+        # Get leads using search term and user id
+        leads = await search(search_term, user_id)
+
+        no_result = []
+
+        # Normalizes leads in json format for JavaScript
+        if leads:
+            for lead in leads:
+                lead_dict = dict(lead)
+                json_leads.append(lead_dict)
+            return json_leads
+
+        no_result.append({"error": "no_result"})
+        return no_result
+
+    except SQLAlchemyError:
         raise HTTPException(
-            status_code=401,
-            detail="Not authenticated"
+            status_code=503,
+            detail="Service temporarily unavailable"
         )
-    # normalizing
-    json_leads = []
-    if not search_term or search_term.isspace():
-        leads = await select_all(user_id)
-        for lead in leads:
-            lead_dict = dict(lead)
-            #lead_dict["created_at"] = jsonable_encoder(lead_dict["created_at"])
-            json_leads.append(lead_dict)
-        return json_leads
-
-    # trimmer for external spaces and collapse for internal whitespaces with AI help
-    search_term = " ".join(search_term.split())
-
-    error_len = []
-    # check lenght
-    if len(search_term) > 100:
-        error_len.append({"error": "over_max_length"})
-        return error_len
-
-    # Normalizign search term for ("%%") LIKE sqlalchemy query
-    search_term = "%" + search_term + "%"
-
-    leads = await search(search_term, user_id)
-
-    no_result = []
-
-    if leads:
-        for lead in leads:
-            lead_dict = dict(lead)
-            #if lead_dict["created_at"]:
-                #lead_dict["created_at"] = jsonable_encoder(lead_dict["created_at"])
-            json_leads.append(lead_dict)
-        return json_leads
-
-    no_result.append({"error": "no_result"})
-    return no_result
-
-    # end of normalizing
 
 
 @app.get("/api/history")
-async def history_fetch(lead_id: int | None = Query(default=None, alias="lead_id"), user_id: int = Depends(auth_user)) -> list[dict]:
-    if not user_id:
-        raise HTTPException(
-            status_code=401,
-            detail="Not authenticated"
-        )
+async def history_fetch(request: Request, lead_id: int | None = Query(default=None, alias="lead_id"), user_id: int = Depends(auth_user)) -> list[dict]:
+    try:
+        # Returns to login page in case of invalid/absent authorization
+        if not user_id:
+            request.session["login_error"] = "Log in again"
+            return RedirectResponse(url="/admin/login", status_code=303)
 
-    json_visits = []
+        json_visits = []
 
-    if not lead_id:
+        # Returns error if lead_id is absent
+        if not lead_id:
+            json_visits.append({"error": "Invalid id"})
+            return json_visits
+
+        # Gets all visits from database
+        visits = await lead_visits(lead_id, user_id)
+
+        # Normalize for json format for JavaScript
+        if visits:
+            for visit in visits:
+                visit_dict = dict(visit)
+                # Put tizinfo as utc because this metadata is not stored in the database, just the datatime.
+                visit_dict["created_at"] = visit_dict["created_at"].replace(tzinfo=timezone.utc)
+                # Then treat it as Sao Paulo's timezone to change the time correctly 
+                visit_dict["created_at"] = visit_dict["created_at"].astimezone(ZoneInfo("America/Sao_Paulo"))
+                # Then get rid of tzinfo for the database store
+                visit_dict["created_at"] = visit_dict["created_at"].replace(tzinfo=None)
+                json_visits.append(visit_dict)
+            return json_visits
+
         json_visits.append({"error": "Invalid id"})
         return json_visits
-
-    # Gets all visits from database
-    visits = await lead_visits(lead_id, user_id)
-
-    if visits:
-        for visit in visits:
-            visit_dict = dict(visit)
-            visit_dict["created_at"] = jsonable_encoder(visit_dict["created_at"])
-            json_visits.append(visit_dict)
-        return json_visits
-
-    json_visits.append({"error": "Invalid id"})
-    return json_visits
-
-
-    # end of normalizing
+    except SQLAlchemyError:
+        raise HTTPException(
+            status_code=503,
+            detail="Service temporarily unavailable"
+        )
