@@ -59,7 +59,7 @@ flowchart TB
 
 #### How it works:
 
-The admin login is a login feature that requires an email input and a password input with a Terms of Service and Privacy Policy acceptence checkbox. When the form is submitted both of these values are normalized and then validated against the stored admins credentials in the database. The password is stored as a Argon2 hash for security. When the authentication is successfull the program stores a value in a signed cookie so that the dashboard API routes can check if the user is authenticated.
+The admin login is a login feature that requires an email input and a password input. When the form is submitted the email is normalized and then both password and email are validated against the stored admins credentials in the database. The password is stored as a Argon2 hash for security. When the authentication is successfull the program stores a value in a signed cookie so that the dashboard API routes can check if the user is authenticated.
 
 #### Admin Login - Flow Chart
 
@@ -91,12 +91,26 @@ flowchart TB
 
 ### Dashboard
 
-The dashboard is the page where the magic happens for the business owner's. It's where they have access to the metrics for daily visit, daily new leads, visits this week, visits today and charts for data analytics. Another great feature is the export feature, where the user can export the lead's data in a csv format for remarketing campaings.
+The dashboard is the page where the magic happens for the business owner's. It's where they have access to the metrics for daily visit, visits this week, visits today and charts for data analytics. Another great feature is the export feature, where the user can export the lead's data in a csv format for remarketing campaings.
 
 Security:
 
 - Use of signed cookie session for permission verification
 - Authentication using email and argon2 hash password.
+
+Subsections:
+
+Home - Overview of statistics and navigation shorcuts
+
+Leads - Customer information, dynamic search and visit history
+
+Export - CSV generation and download
+
+Metrics - Interactive charts using chart.js for measurable historic activity of customers:
+     - Accesses by hour of the current day
+     - Accesses by day of the current week
+     - Accesses by day of the current month
+     - Accesses by month of the current yaer
 
 ## Explaining files:
 
@@ -117,11 +131,11 @@ This is the file used for the configuration of the sqlalchemy engine and asynchr
 
 This directory contains all the files defining Sqlalchemy ORM classes, these classes correspond to the database tables and are responsible for alowing easier data operations using object oriented programing notions. 
 
-### app/css/styles.css
+### app/static/css/styles.css
 
 Responsible for all of the program's stylization.
 
-### app/js/main.js
+### app/static/js/main.js
 
 Responsible for the main JavaScript scripts such as fetching data for searching features and manipulating DOM to display the lead's table.
 
@@ -221,9 +235,19 @@ I opted for MySQL because it is a free database that has tools such as MySQL Wor
 
 Open mysql and run the "full_db_setup.sql" script 
 
+### Setup the administrator creation
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.create_admin
+```
+
+The password requires at leats 15 characters
+
+For the database url if the password contains special characters they should be encoded, for example, '@' should become '%40'
+
 ### Setup .env
 
-You need to set the SECRET_KEY and DATABASE_URL for the application to work
+You need to set the SECRET_KEY and DATABASE_URL for the application to work using .env.example as an example.
 
 ### Create the virtual enviroment
 
@@ -241,6 +265,14 @@ python -m venv .venv
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ```
+
+URLS for accessing the application locally:
+
+Captive portal -> http://127.0.0.1:8000/
+
+Admnistrator login -> http://127.0.0.1:8000/admin/login
+
+Dashboard -> http://127.0.0.1:8000/dashboard
 
 ## Disclaimer:
 
