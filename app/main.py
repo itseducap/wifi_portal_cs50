@@ -426,9 +426,9 @@ async def lead_visits(lead_id, user_id):
 # and modification of the FastAPI example for Jinja2 templates
 # https://fastapi.tiangolo.com/advanced/templates/#using-jinja2templates
 @app.get("/", response_class=HTMLResponse)
-def home(request: Request, clientMac: str = Query(default="AA:BB:CC:DD:EE:FF", alias="clientMac"), clientIp: str = Query(default="123", alias="clientIp"), apMac: str = Query(default="BB:CC:DD:EE:FF:GG", alias="apMac"), ssidName: str = Query(default="La Fleur - WiFi", alias="ssidName"),  t: int = Query(default=12, alias="t"), radioId: int = Query(default=0, alias="radioId"), site: str = Query(default="https://aaaaaa.com.br", alias="site"), redirectUrl: str = Query(default="https://harvard.edu", alias="redirectUrl")):
-    client = {"id": 1, "name": "La Fleur", "subname": "Bistro Frances", "image_id": "lafleurbistro", "primary_color": "#512828", "secondary_color": "white", "text-color": "white"}
-    logo_path = "/static/resources/images/" + client["image_id"] + ".png"
+def home(request: Request, clientMac: str = Query(default="AA:BB:CC:DD:EE:FF", alias="clientMac"), clientIp: str = Query(default="123", alias="clientIp"), apMac: str = Query(default="BB:CC:DD:EE:FF:GG", alias="apMac"), ssidName: str = Query(default="Soluna - WiFi", alias="ssidName"),  t: int = Query(default=12, alias="t"), radioId: int = Query(default=0, alias="radioId"), site: str = Query(default="https://aaaaaa.com.br", alias="site"), redirectUrl: str = Query(default="https://harvard.edu", alias="redirectUrl")):
+    client = {"id": 1, "name": "Soluna", "subname": "Café & Bistrô", "image_id": "soluna", "primary_color": "#512828", "secondary_color": "white", "text-color": "white"}
+    logo_path = "/static/resources/images/" + client["image_id"] + ".svg"
     error = request.session.pop("lead_error", None)
     # render login page
     # A failed login redirects to / without the original access point parameters.
@@ -473,8 +473,8 @@ class LoginRequest(BaseModel):
 @app.post("/login", response_class=HTMLResponse)
 async def login(request: Request, data: Annotated[LoginRequest, Form()]):
     try:
-        client = {"id": 1, "name": "La Fleur", "subname": "Bistro Frances", "image_id": "lafleurbistro", "primary_color": "#512828", "secondary_color": "white", "text-color": "white", "timezone": "America/Sao_Paulo"}
-        logo_path = "/static/resources/images/" + client["image_id"] + ".png"
+        client = {"id": 1, "name": "Soluna", "subname": "Café & Bistrô", "image_id": "soluna", "primary_color": "#512828", "secondary_color": "white", "text-color": "white", "timezone": "America/Sao_Paulo"}
+        logo_path = "/static/resources/images/" + client["image_id"] + ".svg"
         parsed_phone = phone_validation(data.phone)
         google_auth_response = google_auth()
         user_id = client["id"]
@@ -600,8 +600,8 @@ async def dashboard(request: Request, user_id: int = Depends(auth_user)):
             #AI helped with status_code
             request.session["login_error"] = "Log in again"
             return RedirectResponse(url="/admin/login", status_code=303)
-        client = {"name": "La Fleur", "subname": "Bistro Frances", "id": "lafleurbistro", "primary_color": "#511a16", "secondary_color": "white", "text-color": "white"}
-        logo_path = "/static/resources/images/" + client["id"] + ".png"
+        client = {"name": "Soluna", "subname": "Café & Bistrô", "id": "soluna", "primary_color": "#511a16", "secondary_color": "white", "text-color": "white"}
+        logo_path = "/static/resources/images/" + client["id"] + ".svg"
         # created with sqlalchemy's syntax help from AI
         # gets all the leads from database
         leads = await select_all(user_id)

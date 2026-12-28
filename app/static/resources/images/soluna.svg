@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="title">
+  <title id="title">Soluna Café &amp; Bistrô</title>
+  <circle cx="100" cy="100" r="95" fill="#fff7e9"/>
+  <circle cx="100" cy="100" r="91" fill="none" stroke="#ae673e" stroke-width="2"/>
+  <!-- Sun rising from the rim -->
+  <g fill="#d66a36">
+    <path d="M65 94a30 30 0 0 1 60 0Z"/>
+    <path id="ray" d="M95 29q5 15 2 27h-4q-3-12 2-27Z"/>
+    <g transform="rotate(30 95 94)"><use href="#ray"/></g>
+    <g transform="rotate(-30 95 94)"><use href="#ray"/></g>
+    <g transform="rotate(60 95 94)"><use href="#ray"/></g>
+    <g transform="rotate(-60 95 94)"><use href="#ray"/></g>
+  </g>
+  <g fill="#572423">
+    <path d="M45 101h100c-2 27-19 47-40 51H85c-21-4-38-24-40-51Z"/>
+    <path d="M139 106h10c19 0 12 28-21 28" stroke="#572423" stroke-width="9" fill="none"/>
+    <path d="M39 158h112c-6 7-22 10-39 10H78c-17 0-33-3-39-10Z"/>
+  </g>
+  <path fill="#fff7e9" d="M61 111c4 15 16 28 34 33-17 0-31-10-34-33Z"/>
+  <path fill="#ae673e" d="M148 65q2 13 12 14-10 2-12 14-2-12-12-14 10-1 12-14Z"/>
+</svg>
