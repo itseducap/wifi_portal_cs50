@@ -8,7 +8,6 @@ from zoneinfo import ZoneInfo
 SAO_PAULO = ZoneInfo("America/Sao_Paulo")
 UTC = timezone.utc
 
-#TODO: Replace the hardcoded user_id for the variable of the currrent user id when login feature is implemented
 def lead_visits_query(lead_id: int, user_id: int):
     stmt = (select(
         Visit.created_at,
@@ -38,10 +37,97 @@ def count_visits_today(user_id: int):
             Visit.created_at <= now_utc
         )
     )
+    return stmt 
+
+def count_visits_by_day_of_week(user_id: int, day: int):
+    now_local = datetime.now(SAO_PAULO)
+    today_start_local= datetime.combine(now_local.date(), time.min, tzinfo= SAO_PAULO)
+
+    week_start_local = (today_start_local - timedelta(days=now_local.weekday()))
+
+    day_start_local = week_start_local + timedelta(days=day)
+    day_end_local = week_start_local + timedelta(days=day+1)
+
+    day_start_utc = day_start_local.astimezone(UTC).replace(tzinfo=None)
+    day_end_utc = day_end_local.astimezone(UTC).replace(tzinfo=None)
+    
+    
+    
+    stmt = select(func.count(Visit.id)).join(Lead).where(
+        and_(
+            Lead.user_id == user_id,
+            Visit.created_at >= day_start_utc,
+            Visit.created_at < day_end_utc
+        )
+    )
     return stmt
 
+def count_visits_by_day_of_month(user_id: int, day: int):
+    now_local = datetime.now(SAO_PAULO)
+    now_utc = now_local.astimezone(UTC).replace(tzinfo=None)
 
+    today_start_local= datetime.combine(now_local.date(), time.min, tzinfo= SAO_PAULO)
 
+    month_start_local = today_start_local.replace(day=1)
+
+    day_start_local = month_start_local + timedelta(days=day)
+    day_end_local = month_start_local + timedelta(days=day+1)
+
+    day_start_utc = day_start_local.astimezone(UTC).replace(tzinfo=None)
+    day_end_utc = day_end_local.astimezone(UTC).replace(tzinfo=None)
+
+    stmt = select(func.count(Visit.id)).join(Lead).where(
+        and_(
+            Lead.user_id == user_id,
+            Visit.created_at >= day_start_utc,
+            Visit.created_at < day_end_utc
+        )
+    )
+    return stmt
+
+def count_visits_by_month_of_year(user_id: int, month: int):
+    now_local = datetime.now(SAO_PAULO)
+
+    today_start_local= datetime.combine(now_local.date(), time.min, tzinfo= SAO_PAULO)
+
+    month_start_local = today_start_local.replace(day=1, month=month)
+    if month == 12:
+        month_end_local = month_start_local.replace(
+            year=month_start_local.year + 1,
+            month=1,
+        )
+    else:
+        month_end_local = month_start_local.replace(month=month + 1)
+
+    month_start_utc = month_start_local.astimezone(UTC).replace(tzinfo=None)
+    month_end_utc = month_end_local.astimezone(UTC).replace(tzinfo=None)
+
+    stmt = select(func.count(Visit.id)).join(Lead).where(
+        and_(
+            Lead.user_id == user_id,
+            Visit.created_at >= month_start_utc,
+            Visit.created_at < month_end_utc
+        )
+    )
+    return stmt
+
+def count_visits_by_hour(user_id: int, hour: int):
+    now_local = datetime.now(SAO_PAULO)
+
+    hour_start_local = now_local.replace(hour=hour, minute=0, second=0, microsecond=0)
+    hour_end_local = hour_start_local + timedelta(hours=1)
+
+    hour_start_utc = hour_start_local.astimezone(UTC).replace(tzinfo=None)
+    hour_end_utc = hour_end_local.astimezone(UTC).replace(tzinfo=None)
+
+    stmt = select(func.count(Visit.id)).join(Lead).where(
+        and_(
+            Lead.user_id == user_id,
+            Visit.created_at >= hour_start_utc,
+            Visit.created_at < hour_end_utc
+        )
+    )
+    return stmt
 
 def count_visits_week(user_id: int):
     # AI helped me with timedelta and timezone conversion

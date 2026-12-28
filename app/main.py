@@ -53,7 +53,7 @@ from app.models.lead import Lead
 from app.models.user import User
 from app.models.visit import Visit
 from app.crud.lead import select_all_query, search_query, count_total_leads, get_lead_id, select_all_execept_id_query
-from app.crud.visits import lead_visits_query, count_total_visits, count_visits_today, count_visits_week
+from app.crud.visits import lead_visits_query, count_total_visits, count_visits_today, count_visits_week, count_visits_by_day_of_week, count_visits_by_day_of_month, count_visits_by_month_of_year, count_visits_by_hour
 from app.crud.user import get_user_id_stmt, get_user_email_stmt, get_version_id_stmt
 from app.db.database import async_session
 
@@ -242,6 +242,70 @@ async def update_session_version(id: int, session_version:int):
                 detail="Service temporarily unavailable"
             )
 
+
+# Function that gets data for chart_by_day
+async def get_chart_data_by_day(user_id: int) -> list:
+    counts = []
+    async with async_session() as session:
+        try:
+            for day in range(7):
+                result = await session.execute(count_visits_by_day_of_week(user_id, day))
+                counts.append(result.scalar_one())
+                
+        except SQLAlchemyError:
+            raise HTTPException (
+                status_code=503,
+                detail="Service temporarily unavailable"
+            )
+    return counts
+
+# Function that gets data for chart_by_day
+async def get_chart_data_by_day_of_month(user_id: int) -> dict:
+    counts = []
+    today = datetime.now(ZoneInfo("America/Sao_Paulo")).day
+    async with async_session() as session:
+        try:
+            for day in range(today):
+                result = await session.execute(count_visits_by_day_of_month(user_id, day))
+                counts.append(result.scalar_one_or_none())
+        except SQLAlchemyError:
+            raise HTTPException (
+                status_code=503,
+                detail="Service temporarily unavailable"
+            )
+        return counts
+
+# Function that gets data for chart_by_hour
+async def get_chart_data_by_hour(user_id: int) -> dict:
+    counts = []
+    now_hour = datetime.now(ZoneInfo("America/Sao_Paulo")).hour
+    async with async_session() as session:
+        try:
+            for hour in range(now_hour + 1):
+                result = await session.execute(count_visits_by_hour(user_id, hour))
+                counts.append(result.scalar_one_or_none())
+        except SQLAlchemyError:
+            raise HTTPException (
+                status_code=503,
+                detail="Service temporarily unavailable"
+            )
+        return counts
+
+# Function that gets data for chart_by_month
+async def get_chart_data_by_month(user_id: int) -> dict:
+    counts = []
+    this_month = datetime.now(ZoneInfo("America/Sao_Paulo")).month
+    async with async_session() as session:
+        try:
+            for month in range(1, this_month + 1):
+                result = await session.execute(count_visits_by_month_of_year(user_id, month))
+                counts.append(result.scalar_one_or_none())
+        except SQLAlchemyError:
+            raise HTTPException (
+                status_code=503,
+                detail="Service temporarily unavailable"
+            )
+        return counts
 
 # Function that creates a lead and a first visit
 async def create_lead (request: Request, *, google_data: dict, phone: str, user_id: int, ssid: str, mac: str, tos_accepted_at: datetime, visit_metadata: dict | None):
@@ -530,24 +594,51 @@ async def admin_login_post(request: Request, email: str = Form(...), password: s
 
 @app.get("/dashboard", response_class=HTMLResponse)
 async def dashboard(request: Request, user_id: int = Depends(auth_user)):
-    if not user_id:
-        #AI helped with status_code
-        request.session["login_error"] = "Invalid credentials"
-        return RedirectResponse(url="/admin/login", status_code=303)
-    client = {"name": "La Fleur", "subname": "Bistro Frances", "id": "lafleurbistro", "primary_color": "#512828", "secondary_color": "white", "text-color": "white"}
-    logo_path = "/static/resources/images/" + client["id"] + ".png"
-    # created with sqlalchemy's syntax help from AI
-    # gets all the leads from database
-    leads = await select_all(user_id)
-    total = await select_total(user_id)
+    try:
+        # Returns to login page in case of invalid/absent authorization
+        if not user_id:
+            #AI helped with status_code
+            request.session["login_error"] = "Log in again"
+            return RedirectResponse(url="/admin/login", status_code=303)
+        client = {"name": "La Fleur", "subname": "Bistro Frances", "id": "lafleurbistro", "primary_color": "#511a16", "secondary_color": "white", "text-color": "white"}
+        logo_path = "/static/resources/images/" + client["id"] + ".png"
+        # created with sqlalchemy's syntax help from AI
+        # gets all the leads from database
+        leads = await select_all(user_id)
+        total = await select_total(user_id)
+        chart_data_by_day = await get_chart_data_by_day(user_id)
+        chart_data_by_day_of_month = await get_chart_data_by_day_of_month(user_id)
+        chart_data_by_hour = await get_chart_data_by_hour(user_id)
+        chart_data_by_month = await get_chart_data_by_month(user_id)
 
 
-    # render login page
-    return templates.TemplateResponse(
-        request=request,
-        name="dashboard.html",
-        context= {"client_name": client["name"], "client_subname": client["subname"], "logo": logo_path, "primary_color": client["primary_color"], "secondary_color": client["secondary_color"], "text_color": client["text-color"], "error": None, "leads": leads, "total": total}
-    )
+        # Renders dashboard page
+        return templates.TemplateResponse(
+            request=request,
+            name="dashboard.html",
+            context= {"client_name": client["name"], 
+                      "client_subname": client["subname"], 
+                      "logo": logo_path, 
+                      "primary_color": client["primary_color"], 
+                      "secondary_color": client["secondary_color"], 
+                      "text_color": client["text-color"], 
+                      "error": None, 
+                      "leads": leads, 
+                      "total": total, 
+                      "chart_by_day_labels":["mon","tue","wed","thu","fri","sat","sun"], 
+                      "chart_by_day_values": chart_data_by_day , 
+                      "chart_by_hour_labels": [f"{hour:02d}:00" for hour in range(24)], 
+                      "chart_by_hour_values": chart_data_by_hour,
+                      "chart_by_month_labels": ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 
+                      "chart_by_month_values": chart_data_by_month,
+                      "chart_by_day_of_month_labels": list(range(1, 32)), 
+                      "chart_by_day_of_month_values": chart_data_by_day_of_month}
+        )
+    except SQLAlchemyError:
+        raise HTTPException(
+            status_code=503,
+            detail="Service temporarily unavailable"
+        )
 
 @app.post("/admin/logout", response_class=HTMLResponse)
 async def admin_logout(request: Request, user_id: int = Depends(auth_user)):

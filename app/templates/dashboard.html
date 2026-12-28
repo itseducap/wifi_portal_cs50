@@ -330,7 +330,224 @@
 
 
                             </div>
-                            <div class="tab-pane fade" id="v-pills-metrics" role="tabpanel" aria-labelledby="v-pills-metrics-tab"></div>
+                            <div class="tab-pane fade" id="v-pills-metrics" role="tabpanel" aria-labelledby="v-pills-metrics-tab">
+                                
+                                <!--------------CONTENT OF METRICS------------->
+                                
+                                <div class="container-fluid">
+                                    <div class="row main-container-dash">
+
+
+                                        <div class="col content-box s d-flex flex-column">
+                                            <div class="row">
+                                                <div class="col-8 mt-2 pe-0">
+                                                    <div class="title-s-box">
+                                                        <span >TOTAL CLIENTS</span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-4 d-flex justify-content-end ps-0">
+                                                    <div class="metric-icon-container ms-auto">
+                                                         <svg class="metric-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#e3e3e3"><path d="M40-160v-112q0-34 17.5-62.5T104-378q62-31 126-46.5T360-440q66 0 130 15.5T616-378q29 15 46.5 43.5T680-272v112H40Zm720 0v-120q0-44-24.5-84.5T666-434q51 6 96 20.5t84 35.5q36 20 55 44.5t19 53.5v120H760ZM247-527q-47-47-47-113t47-113q47-47 113-47t113 47q47 47 47 113t-47 113q-47 47-113 47t-113-47Zm466 0q-47 47-113 47-11 0-28-2.5t-28-5.5q27-32 41.5-71t14.5-81q0-42-14.5-81T544-792q14-5 28-6.5t28-1.5q66 0 113 47t47 113q0 66-47 113ZM120-240h480v-32q0-11-5.5-20T580-306q-54-27-109-40.5T360-360q-56 0-111 13.5T140-306q-9 5-14.5 14t-5.5 20v32Zm296.5-343.5Q440-607 440-640t-23.5-56.5Q393-720 360-720t-56.5 23.5Q280-673 280-640t23.5 56.5Q327-560 360-560t56.5-23.5ZM360-240Zm0-400Z"/></svg>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="row mt-auto mb-2">
+                                                <div class="col-12 main-statistic">
+                                                    <span>{{total["clients"]}}</span>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col b-statistic">
+                                                    <span>+12.5% vs last month</span>
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+                                        <div class="col content-box s d-flex flex-column">
+                                            <div class="row">
+                                                <div class="col-8 mt-2 pe-0">
+                                                    <div class="title-s-box">
+                                                        <span >TOTAL ACCESSES</span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-4 d-flex justify-content-end ps-0">
+                                                    <div class="metric-icon-container">
+                                                        <svg class="metric-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#e3e3e3"><path d="M409-149q-29-29-29-71t29-71q29-29 71-29t71 29q29 29 29 71t-29 71q-29 29-71 29t-71-29ZM254-346l-84-86q59-59 138.5-93.5T480-560q92 0 171.5 35T790-430l-84 84q-44-44-102-69t-124-25q-66 0-124 25t-102 69ZM84-516 0-600q92-94 215-147t265-53q142 0 265 53t215 147l-84 84q-77-77-178.5-120.5T480-680q-116 0-217.5 43.5T84-516Z"/></svg>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row mt-auto mb-2">
+                                                <div class="col-12 main-statistic">
+                                                    <span>{{total["visits"]}}</span>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col b-statistic">
+                                                    <span class="" >+15.9%</span> <span>vs last month</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+
+                                        <div class="col content-box s d-flex flex-column">
+                                            <div class="row">
+                                                <div class="col mt-2 pe-0">
+                                                    <div class="title-s-box">
+                                                        <span>TODAY</span>
+
+                                                    </div>
+                                                </div>
+                                                <div class="col-4 d-flex justify-content-end ps-0">
+                                                    <div class="metric-icon-container ms-auto">
+                                                         <svg class="metric-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#e3e3e3"><path d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Zm280 240q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="row mt-auto mb-2">
+                                                <div class="col-12 main-statistic">
+                                                    <span>{{total["today"]}}</span>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col b-statistic">
+                                                    <span>+18 since yesterday</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+
+                                        <div class="col content-box s d-flex flex-column">
+                                            <div class="row">
+                                                <div class="col mt-2 pe-0">
+                                                    <div class="title-s-box">
+                                                        <span>THIS WEEK</span>
+
+                                                    </div>
+                                                </div>
+                                                <div class="col-4 d-flex justify-content-end ps-0">
+                                                    <div class="metric-icon-container ms-auto">
+                                                         <svg class="metric-icon" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="m136-240-56-56 296-298 160 160 208-206H640v-80h240v240h-80v-104L536-320 376-480 136-240Z"/></svg>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="row mt-auto mb-2">
+                                                <div class="col-12 main-statistic">
+                                                    <span>{{total["week"]}}</span>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col b-statistic">
+                                                    <span>+12.5% vs last month</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+
+
+                                    <div class="row main-container-dash">
+
+
+
+                                        <div class="col content-box g d-flex flex-column">
+                                            <div class="row">
+                                                <div class="col-8 mt-2 pe-0">
+                                                    <div class="title-g-box">
+                                                        <span>ACCESSES BY DAY</span>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="row mt-auto mb-2 h-100">
+                                                <div class="chart_container">
+                                                    <canvas id="chart_access_by_day"></canvas>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col b-statistic">
+                                                    <span>*days of the week</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+
+                                        <div class="col-7 content-box g d-flex flex-column">
+                                            <div class="row">
+                                                <div class="col-8 mt-2 pe-0">
+                                                    <div class="title-g-box">
+                                                        <span>ACCESSES BY DAY OF MONTH</span>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="row mt-auto mb-2 h-100">
+                                                <div class="chart_container">
+                                                    <canvas id="chart_access_by_day_of_month"></canvas>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col b-statistic">
+                                                    <span>*days of the month</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row main-container-dash">
+                                        <div class="col content-box m d-flex flex-column">
+                                            <div class="row">
+                                                <div class="col-8 mt-2 pe-0">
+                                                    <div class="title-g-box">
+                                                        <span>ACCESSES BY MONTH</span>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="row mt-auto mb-2 h-100">
+                                                    <div class="chart_container">
+                                                        <canvas id="chart_access_by_month"></canvas>
+                                                    </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col b-statistic">
+                                                    <span></span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-7 content-box m d-flex flex-column" >
+                                            <div class="row">
+                                                <div class="col-8 mt-2 pe-0">
+                                                    <div class="title-g-box">
+                                                        <span>ACCESSES BY HOUR</span>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="row mt-auto mb-2 h-100">
+                                                <div class="chart_container">
+                                                    <canvas id="chart_access_by_hour"></canvas>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col b-statistic">
+                                                    <span></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
 
                         </div>
                     </div>
@@ -343,6 +560,89 @@
         </div>
 
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+        <script>
+            const chart_access_by_day = document.getElementById("chart_access_by_day")
+            const chart_access_by_hour = document.getElementById("chart_access_by_hour")
+            const chart_access_by_month = document.getElementById("chart_access_by_month")
+            const chart_access_by_day_of_month = document.getElementById("chart_access_by_day_of_month")
 
+            new Chart(chart_access_by_day, {
+
+                type: 'bar',
+                data: {
+                    labels: {{chart_by_day_labels | tojson }},
+                    datasets: [
+                        {
+                            label: "Access by day",
+                            data: {{chart_by_day_values | tojson }},
+                            backgroundColor: {{primary_color | tojson}}
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+
+            
+
+            new Chart(chart_access_by_hour, {
+
+                type: 'bar',
+                data: {
+                    labels: {{chart_by_hour_labels | tojson }},
+                    datasets: [
+                        {
+                            label: "Access by day",
+                            data: {{chart_by_hour_values | tojson }},
+                            backgroundColor: {{primary_color | tojson}}
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+
+            new Chart(chart_access_by_month, {
+
+                type: 'bar',
+                data: {
+                    labels: {{chart_by_month_labels | tojson }},
+                    datasets: [
+                        {
+                            label: "Access by day",
+                            data: {{chart_by_month_values | tojson }},
+                            backgroundColor: {{primary_color | tojson}}
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+
+            new Chart(chart_access_by_day_of_month, {
+
+                type: 'bar',
+                data: {
+                    labels: {{chart_by_day_of_month_labels | tojson }},
+                    datasets: [
+                        {
+                            label: "Access by day",
+                            data: {{chart_by_day_of_month_values | tojson }},
+                            backgroundColor: {{primary_color | tojson}}
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+        </script>
     </body>
 </html>
