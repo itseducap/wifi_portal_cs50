@@ -1,3 +1,6 @@
+-- ChatGPT suggested using a composite unique constraint
+-- to prevent duplicate leads within the same business.
+
 -- Full Setup Script --
 
 -- SCRIPT --

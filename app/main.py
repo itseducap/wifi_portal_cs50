@@ -9,6 +9,9 @@
 
 # most AI use cases were explanation questions for my doubts after reading the documentation on external libraries or python syntax
 
+# ChatGPT (OpenAI) helped debug and implement the logic
+# for preserving WiFi parameters after failed login attempts.
+
 from fastapi import FastAPI, Request, Form, Query, HTTPException, Depends
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates

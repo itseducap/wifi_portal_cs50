@@ -1,3 +1,6 @@
+// ChatGPT (OpenAI) helped implement empty search states,
+// remove stale history rows and prevent duplicate requests.
+
 document.addEventListener('DOMContentLoaded', () => {
     console.log("DOM fully loaded and parsed");
 

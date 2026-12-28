@@ -278,7 +278,9 @@ Dashboard -> http://127.0.0.1:8000/dashboard
 
 AI was used to research, debug and to help with syntax through all the development. All code snippets used in the code that were copied entirely or copied and modified from AI are commented properly as well as code that was copied from other sources such as stackoverflow or other documentations from the frameworks.
 
-No AI was used to make this README.md except inside the https://mermaid.ai/ app where it was used briefly to help better organize the already finished flow chart.
+No AI was used to write this README.md except inside the https://mermaid.ai/ app where it was used briefly to help better organize the already finished flow chart. AI was used to review the content for missing feature citations/explanations.
+
+AI assisted me with the production of the video script, slides and video editing.
 
 If you are a fellow CS50 student you are free to use my project for inspiration or even as a case study, but I advise you to not copy it or big chunks of it because plagiarism is reason to terminate all of your certificates from HarvardX. Let's please keep the honesty.
 

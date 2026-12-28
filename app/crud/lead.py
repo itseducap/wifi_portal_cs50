@@ -7,6 +7,9 @@ from fastapi import HTTPException
 
 # adapted from https://docs.sqlalchemy.org/en/20/orm/quickstart.html#simple-select
 
+# ChatGPT helped implement automatic escaping of SQL
+# wildcard characters in the search functionality.
+
 def select_all_query(user_id: int):
     try:
         stmt = select(
