@@ -131,7 +131,7 @@ Templates directory is responsible for all the html templates used with Jinja2. 
 
 ### main.py
 
-This is the main logic file containing all the API routes, authentication functions, validation, normalization and middleware.
+This is the main logic file containing all the routes, authentication functions, validation, normalization and middleware.
 
 Main content:
 
@@ -185,7 +185,7 @@ I decided to use jinja2 for 3 main reasons:
 
 ### Why not React or Vue?
 
-I decided to do it with the base of web development simply because I like to understand everything I code and it would take a long time for me to properly learn either.
+I decided to do it with the base of web development simply because I like to understand everything I code and it would take a long time for me to properly learn either one.
 
 ### Why Python?
 
@@ -201,11 +201,6 @@ Additionally, I also wanted a backend that was more explicit, so future versions
 
 I opted for MySQL because it is a free database that has tools such as MySQL Workbench that help tremendously while creating the tables and their relationships.
 
-### Why 
-
-
-
-
 
 ## Tech Stack:
 
@@ -220,6 +215,27 @@ I opted for MySQL because it is a free database that has tools such as MySQL Wor
     <a href="https://www.mysql.com/" target="_blank"><img src="https://skillicons.dev/icons?i=mysql" alt="MySQL" /></a>
 </p>
 
+## How to use it:
+
+### Setup the database
+
+Open mysql and run the "full_db_setup.sql" script 
+
+### Setup .env
+
+You need to set the SECRET_KEY and DATABASE_URL for the application to work
+
+### Create the virtual enviroment
+
+python -m venv .venv
+
+### Install every dependency
+
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+### Start the application
+
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
 
 
 ## Disclaimer:
