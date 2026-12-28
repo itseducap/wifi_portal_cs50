@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-
+    
 {% block latter_half %}
     <h3 class="text-center mb-5">Success</h3>
     <p class="text-center redirect-text">You will be redirected in</p>
@@ -8,7 +8,7 @@
     <script>
         const redirectUrl = {{ redirect_url | tojson }};
         const secElement = document.getElementById("SecElement");
-
+        
         setTimeout(() => {
             secElement.textContent = "2s";
         }, 1000);

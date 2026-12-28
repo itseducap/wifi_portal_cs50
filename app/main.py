@@ -215,6 +215,7 @@ async def update_session_version(id: int, session_version:int):
             )
 
 
+# Function that creates a lead and a first visit
 async def create_lead (request: Request, *, google_data: dict, phone: str, user_id: int, ssid: str, mac: str, tos_accepted_at: datetime, visit_metadata: dict | None):
     name = google_data["name"]
     email = google_data["email"]
@@ -235,18 +236,19 @@ async def create_lead (request: Request, *, google_data: dict, phone: str, user_
             await session.rollback()
             request.session["lead_error"] = "Unable to login with these informations"
             return RedirectResponse(url="/", status_code=303)
-        except SQLAlchemyError:
+        except SQLAlchemyError as e:
+            print(e)
             await session.rollback()
             request.session["lead_error"] = "Unable to complete your request. Try again later"
             return RedirectResponse(url="/", status_code=303)
 
 
-
+# Function that creates a visit
 async def create_visit(request: Request, ssid: str, mac: str, tos_accepted_at: datetime, visit_metadata, lead_id: int):
     async with async_session() as session:
         try:
-            # AI helped with session.add syntax
             created_at = datetime.now(timezone.utc)
+            # AI helped with session.add syntax
             visit= Visit(ssid = ssid, mac = mac, tos_accepted_at = tos_accepted_at, created_at = created_at, visit_metadata = visit_metadata, lead_id = lead_id)
             session.add(visit)
             await session.commit()
@@ -261,7 +263,8 @@ async def create_visit(request: Request, ssid: str, mac: str, tos_accepted_at: d
             request.session["lead_error"] = "Unable to complete your request. Try again later"
             return RedirectResponse(url="/", status_code=303)
 
-async def lead_exists(request: Request, phone: str, user_id: int):
+# Function that gets the lead if it exists
+async def lead_exists(request: Request, phone: str, user_id: int) -> int | None:
     async with async_session() as session:
         try:
             result = await session.execute(get_lead_id(phone, user_id))
@@ -272,7 +275,8 @@ async def lead_exists(request: Request, phone: str, user_id: int):
             request.session["lead_error"] = "Unable to login with these informations"
             return RedirectResponse(url="/", status_code=303)
 
-        except SQLAlchemyError:
+        except SQLAlchemyError as e:
+            print(e)
             await session.rollback()
             request.session["lead_error"] = "Unable to complete your request. Try again later"
             return RedirectResponse(url="/", status_code=303)
@@ -319,6 +323,8 @@ async def lead_visits(lead_id, user_id):
         visits = result.mappings().all()
         return visits
 
+
+
 # |------------------------------------------------------------------|
 # |-------------------- OPEN ROUTES/ENDPOINTS -----------------------|
 # |------------------------------------------------------------------|
@@ -328,22 +334,24 @@ async def lead_visits(lead_id, user_id):
 # and modification of the FastAPI example for Jinja2 templates
 # https://fastapi.tiangolo.com/advanced/templates/#using-jinja2templates
 @app.get("/", response_class=HTMLResponse)
-def home(request: Request, clientMac: str = Query(default="AA:BB:CC:DD:EE:FF", alias="clientMac"), clientIp: str = Query(default="123", alias="clientIp"), apMac: str = Query(default="BB:CC:DD:EE:FF:GG", alias="apMac"), ssidName: str = Query(default="La Fleur - WiFi", alias="ssidName"),  t: int = Query(default=12, alias="t"), radioId: int = Query(default=0, alias="radioId"), site: str = Query(default="https://aaaaaa.com.br", alias="site"), redirectUrl: str = Query(default="https://lafleurbistro.com.br", alias="redirectUrl")):
+def home(request: Request, clientMac: str = Query(default="AA:BB:CC:DD:EE:FF", alias="clientMac"), clientIp: str = Query(default="123", alias="clientIp"), apMac: str = Query(default="BB:CC:DD:EE:FF:GG", alias="apMac"), ssidName: str = Query(default="La Fleur - WiFi", alias="ssidName"),  t: int = Query(default=12, alias="t"), radioId: int = Query(default=0, alias="radioId"), site: str = Query(default="https://aaaaaa.com.br", alias="site"), redirectUrl: str = Query(default="https://harvard.edu", alias="redirectUrl")):
     client = {"id": 1, "name": "La Fleur", "subname": "Bistro Frances", "image_id": "lafleurbistro", "primary_color": "#512828", "secondary_color": "white", "text-color": "white"}
     logo_path = "/static/resources/images/" + client["image_id"] + ".png"
     error = request.session.pop("lead_error", None)
     # render login page
-    request.session["client_params"] = {
-        "clientMac": clientMac,
-        "clientIp": clientIp,
-        "apMac": apMac,
-        "ssidName": ssidName,
-        "t": t,
-        "radioId": radioId,
-        "site": site,
-        "redirectUrl": redirectUrl
-    }
-
+    # A failed login redirects to / without the original access point parameters.
+    if not error or request.query_params or "client_params" not in request.session:
+        request.session["client_params"] = {
+            "clientMac": clientMac,
+            "clientIp": clientIp,
+            "apMac": apMac,
+            "ssidName": ssidName,
+            "t": t,
+            "radioId": radioId,
+            "site": site,
+            "redirectUrl": redirectUrl
+        }
+    
     return templates.TemplateResponse(
         request=request,
         name="login.html",
@@ -382,7 +390,7 @@ async def login(request: Request, data: Annotated[LoginRequest, Form()]):
         client_params = request.session.get("client_params")
 
         if client_params is None:
-            request.session["error"] = "Something went wrong, try again"
+            request.session["lead_error"] = "Something went wrong, try again"
             return RedirectResponse(url="/", status_code=303)
 
         if (parsed_phone and google_auth_response["valid"] and data.tos == 1):
@@ -399,11 +407,8 @@ async def login(request: Request, data: Annotated[LoginRequest, Form()]):
             mac = client_params["clientMac"]
             redirect_url = client_params["redirectUrl"]
 
-            if data.tos != 1:
-                request.session["lead_error"] = "Authentication failed"
-                return RedirectResponse(url="/", status_code=400)
             # Used AI for timezone
-            tos_accepted_at = datetime.now(timezone.utc)
+            tos_accepted_at = datetime.now(timezone.utc)   
 
             auth_error = auth_lead_omada(client_params)
             if auth_error["errorCode"] != 0:
@@ -435,21 +440,21 @@ async def login(request: Request, data: Annotated[LoginRequest, Form()]):
                     name="success.html",
                     context= {"client_name": client["name"], "client_subname": client["subname"], "logo": logo_path, "primary_color": client["primary_color"], "secondary_color": client["secondary_color"], "text_color": client["text-color"], "error": None, "redirect_url": redirect_url}
                     )
-
+        
         else:
             # Redirect to login page with error if the tos is omitted
             if not data.tos:
                 request.session["lead_error"] = "Authentication failed"
-                return RedirectResponse(url="/", status_code=400)
-
+                return RedirectResponse(url="/", status_code=303)
+            
             # Render error in login page if phone is invalid
-            request.session["lead_error"] = "Invalid Phonenumber"
-            return RedirectResponse(url="/", status_code=401)
-
+            request.session["lead_error"] = "Invalid phone number"
+            return RedirectResponse(url="/", status_code=303)
+        
     except SQLAlchemyError:
         raise HTTPException(
             status_code=503,
-            details= "Service temporarily unavailable"
+            detail= "Service temporarily unavailable"
         )
 
 @app.post("/admin/login", response_class=HTMLResponse)

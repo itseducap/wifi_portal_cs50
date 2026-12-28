@@ -5,21 +5,21 @@
 
             <!-- Latter half -->
             {% block latter_half %}
-                    <p class="instructions ps-2 pt-2 pb-4">Login with your google account to access the Wi-Fi</p>
+                    <p class="instructions ps-2 ps-sm-4 pt-2 mb-3 pb-sm-4">Login with Google to access the Wi-Fi</p>
 
                         <!-- Form for phonenumber -->
                         <form action="/login" method="post" class="form">
-                            <label class="mb-2" for="phonenumber">Phone
+                            <label class="mb-1 mb-sm-2" for="phonenumber">Phone
                                 <!-- AI helped make the red asterisk -->
                                 <span class="required">*</span>
                             </label> <br>
-                            <input class="ps-2" type="text" id="phonenumber" name="phone" placeholder="(99) 99999-9999" required>
+                            <input class="ps-2 form-input" type="text" id="phonenumber" name="phone" placeholder="(99) 99999-9999" required>
                             {% if error%}
                                 <p class ="error ps-3">{{error}}</p>
                             {% endif %}
                             
                             <!--TOS container-->
-                            <div class="tos-container mt-4">
+                            <div class="tos-container mt-3 mt-sm-4 mb-sm-4">
                                 <div class="row p-2">
                                     <div class="col-1">
                                         <input type="checkbox" id="tos_accept" name="tos" value="1" required>
@@ -35,7 +35,7 @@
 
                             <!--Button Google-->
                             <div>
-                                <button class="button-google btn btn-primary mt-4" type="submit">Continue with Google</button>
+                                <button class="button-google btn btn-primary mt-3 mt-sm-4" type="submit">Continue with Google</button>
                             </div>
                         </form>
             {% endblock %}
