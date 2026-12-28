@@ -1,4 +1,4 @@
-# WiFi - Captive Portal MVP
+# WiFi - Captive Portal
 
 #### Video Demo: future url here 
 #### Description:
