@@ -600,7 +600,7 @@ async def dashboard(request: Request, user_id: int = Depends(auth_user)):
             #AI helped with status_code
             request.session["login_error"] = "Log in again"
             return RedirectResponse(url="/admin/login", status_code=303)
-        client = {"name": "Soluna", "subname": "Café & Bistrô", "id": "soluna", "primary_color": "#511a16", "secondary_color": "white", "text-color": "white"}
+        client = {"name": "Soluna", "subname": "Café & Bistrô", "id": "soluna", "primary_color": "#541a17", "secondary_color": "white", "text-color": "white"}
         logo_path = "/static/resources/images/" + client["id"] + ".svg"
         # created with sqlalchemy's syntax help from AI
         # gets all the leads from database
