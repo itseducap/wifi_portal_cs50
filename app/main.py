@@ -69,7 +69,7 @@ if SECRET_KEY is not None:
 
 app.mount("/static", StaticFiles(directory="app/static"), name="static")
 
-templates = Jinja2Templates(directory="app/templates")
+templates = Jinja2Templates(directory=["app/templates", "app/static/resources/images"])
 
 password_hash = PasswordHash((Argon2Hasher(),))
 

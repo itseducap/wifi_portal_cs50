@@ -1,0 +1,6 @@
+{% if logo == "/static/resources/images/soluna.svg" %}
+    {# Inline SVG inherits the page's theme variables. #}
+    {% include "soluna.svg" %}
+{% else %}
+    <img class="logo" src="{{ logo }}" alt="{{ client_name }}">
+{% endif %}
