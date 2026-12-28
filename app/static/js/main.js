@@ -296,4 +296,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     historyListener();
 
+    /*AI made the pill click listener function*/
+    document.querySelectorAll("[data-open-pill]").forEach((button) => {
+        button.addEventListener("click", () => {
+            const pill = document.getElementById(button.dataset.openPill);
+            if (!pill) return;
+
+            pill.click();
+            pill.focus();
+        });
+    });
+
 })

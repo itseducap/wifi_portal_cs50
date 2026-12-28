@@ -4,7 +4,7 @@
     <head>
         <title>Dashboard - {{client_name}} </title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-        <link href="{{ url_for('static', path='/css/styles.css?v=53') }}" rel="stylesheet">
+        <link href="{{ url_for('static', path='/css/styles.css?v=54') }}" rel="stylesheet">
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
         <script src="static/js/main.js?v=27" defer></script>
         <style>
@@ -203,42 +203,65 @@
 
 
 
-                                        <div class="col content-box g d-flex flex-column">
+                                        <div class="col p-0 border-0 overflow-hidden content-box xg d-flex flex-column illustration-card position-relative">
                                             <div class="row">
-                                                <div class="col-8 mt-2 pe-0">
+                                                <div class="col-8 ms-4 mt-4 pe-0">
                                                     <div class="title-g-box">
-                                                        <span>ACCESSES BY DAY</span>
+                                                        <!--AI helped with the button-->
+                                                        <button type="button" class="btn p-0 text-reset text-start stretched-link" data-open-pill="v-pills-leads-tab">ACCESS ALL LEADS</button>
                                                     </div>
-
                                                 </div>
 
                                             </div>
-                                            <div class="row mt-auto mb-2">
-                                                <div class="col-12 main-statistic">
-                                                    <div class="chart_container">
-                                                        <canvas id="chart_access_by_day"></canvas>
-                                                    </div>
-                                                </div>
+                                            <div class="illustration-slot">
+                                                {% include "illustrations/rose-glass.svg" %}
                                             </div>
                                             <div class="row">
                                                 <div class="col b-statistic">
-                                                    <span>+12.5% vs last month</span>
+                                                    <span></span>
                                                 </div>
                                             </div>
                                         </div>
 
 
 
-                                        <div class="col-7 content-box g d-flex flex-column">
+                                        <div class="col-4 p-0 border-0 overflow-hidden content-box xg d-flex flex-column illustration-card illustration-card--ribbon position-relative">
+                                            <div class="row">
+                                                <div class="col-8 ms-4 mt-4 pe-0">
+                                                    <div class="title-g-box">
+                                                        <!--AI helped with the button-->
+                                                        <button type="button" class="btn p-0 text-reset text-start stretched-link" data-open-pill="v-pills-export-tab">EXPORT YOUR LEADS</button>
+                                                    </div>
+                                                </div>
 
+                                            </div>
+                                            <div class="illustration-slot">
+                                                {% include "illustrations/copper-ribbon-hd.svg" %}
+                                            </div>
+                                            <div class="row">
+                                                <div class="col b-statistic">
+                                                    <span></span>
+                                                </div>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="row main-container-dash">
-                                        <div class="col content-box m d-flex flex-column">
+                                        <div class="col p-0 border-0 overflow-hidden content-box xg d-flex flex-column illustration-card position-relative">
+                                            <div class="row">
+                                                <div class="col-8 ms-4 mt-4 pe-0">
+                                                    <div class="title-g-box">
+                                                        <!--AI helped with the button-->
+                                                        <button type="button" class="btn p-0 text-reset text-start stretched-link" data-open-pill="v-pills-metrics-tab">ACCESS YOUR METRICS</button>
+                                                    </div>
+                                                </div>
 
-                                        </div>
-                                        <div class="col-7 content-box m d-flex flex-column" >
-
+                                            </div>
+                                            <div class="illustration-slot">
+                                                {% include "illustrations/arcs-hd.svg" %}
+                                            </div>
+                                            <div class="row">
+                                                <div class="col b-statistic">
+                                                    <span></span>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="89 152 1107 1043" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="lf-pane-bevel" gradientUnits="userSpaceOnUse" x1="270" y1="368" x2="595" y2="1030">
+      <stop offset="0%" stop-color="#72262e" style="stop-color:var(--glass-shadow, #72262e)"/>
+      <stop offset="7%" stop-color="#c58a8e" style="stop-color:var(--glass-base, #c58a8e)"/>
+      <stop offset="10%" stop-color="#ffffff"/>
+      <stop offset="13%" stop-color="#fff0e8" style="stop-color:var(--glass-highlight, #fff0e8)"/>
+      <stop offset="16%" stop-color="#72262e" style="stop-color:var(--glass-shadow, #72262e)"/>
+      <stop offset="34%" stop-color="#c58a8e" style="stop-color:var(--glass-base, #c58a8e)"/>
+      <stop offset="44%" stop-color="#72262e" style="stop-color:var(--glass-shadow, #72262e)"/>
+      <stop offset="48%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#c58a8e" style="stop-color:var(--glass-base, #c58a8e)"/>
+      <stop offset="77%" stop-color="#72262e" style="stop-color:var(--glass-shadow, #72262e)"/>
+      <stop offset="100%" stop-color="#fff0e8" style="stop-color:var(--glass-highlight, #fff0e8)"/>
+    </linearGradient>
+    <radialGradient id="lf-pane-back" gradientUnits="userSpaceOnUse"
+        gradientTransform="translate(766 462) rotate(-32) scale(510 230)" cx="0" cy="0" r="1">
+      <stop offset="0%" stop-color="#fff0e8" style="stop-color:var(--glass-highlight, #fff0e8)"/>
+      <stop offset="40%" stop-color="#dab1b2" style="stop-color:color-mix(in oklab, var(--glass-highlight, #fff0e8) 35%, var(--glass-base, #c58a8e))"/>
+      <stop offset="100%" stop-color="#c58a8e" style="stop-color:var(--glass-base, #c58a8e)"/>
+    </radialGradient>
+    <linearGradient id="lf-pane-front" gradientUnits="userSpaceOnUse" x1="102" y1="1053" x2="1185" y2="1160">
+      <stop offset="0%" stop-color="#dab1b2" style="stop-color:color-mix(in oklab, var(--glass-highlight, #fff0e8) 28%, var(--glass-base, #c58a8e))"/>
+      <stop offset="23%" stop-color="#c58a8e" style="stop-color:var(--glass-base, #c58a8e)"/>
+      <stop offset="60%" stop-color="#a66a70" style="stop-color:color-mix(in oklab, var(--glass-shadow, #72262e) 34%, var(--glass-base, #c58a8e))"/>
+      <stop offset="81%" stop-color="#c58a8e" style="stop-color:var(--glass-base, #c58a8e)"/>
+      <stop offset="100%" stop-color="#dab1b2" style="stop-color:color-mix(in oklab, var(--glass-highlight, #fff0e8) 35%, var(--glass-base, #c58a8e))"/>
+    </linearGradient>
+    <radialGradient id="lf-pane-reflection" gradientUnits="userSpaceOnUse"
+        gradientTransform="translate(560 674) rotate(-30) scale(590 200)" cx="0" cy="0" r="1">
+      <stop offset="0%" stop-color="#fff0e8" style="stop-color:var(--glass-highlight, #fff0e8)" stop-opacity=".62"/>
+      <stop offset="100%" stop-color="#fff0e8" style="stop-color:var(--glass-highlight, #fff0e8)" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lf-pane-glint" gradientUnits="userSpaceOnUse" x1="91" y1="0" x2="560" y2="0">
+      <stop offset="0%" stop-color="#72262e" style="stop-color:var(--glass-shadow, #72262e)" stop-opacity=".35"/>
+      <stop offset="3%" stop-color="#ffffff" stop-opacity=".45"/>
+      <stop offset="6%" stop-color="#72262e" style="stop-color:var(--glass-shadow, #72262e)" stop-opacity=".22"/>
+      <stop offset="14%" stop-color="#fff0e8" style="stop-color:var(--glass-highlight, #fff0e8)" stop-opacity=".2"/>
+      <stop offset="44%" stop-color="#fff0e8" style="stop-color:var(--glass-highlight, #fff0e8)" stop-opacity="0"/>
+      <stop offset="46%" stop-color="#72262e" style="stop-color:var(--glass-shadow, #72262e)" stop-opacity=".15"/>
+      <stop offset="49%" stop-color="#c58a8e" style="stop-color:var(--glass-base, #c58a8e)" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M305 1195V531Q305 416 422 382L1195 155V1195Z" fill="white" stroke="none" stroke-width="1" opacity="0.96"/>
+  <path d="M305 1195V531Q305 416 422 382L1195 155V1195Z" fill="url(#lf-pane-back)" stroke="none" stroke-width="1" opacity="0.76"/>
+  <path d="M305 1195V531Q305 416 422 382L1195 155V1195Z" fill="url(#lf-pane-glint)" stroke="none" stroke-width="1" opacity="1"/>
+  <path d="M305 1195V531Q305 416 422 382L1195 155" fill="none" stroke="url(#lf-pane-bevel)" stroke-width="6" opacity="1"/>
+  <path d="M309 1195V531Q309 420 423.04 386L1195 159" fill="none" stroke="white" stroke-width="2" opacity="0.6"/>
+  <path d="M314 1195V531Q314 425 424.34 391L1195 164" fill="none" stroke="url(#lf-pane-bevel)" stroke-width="7" opacity="0.85"/>
+  <path d="M319 1195V531Q319 430 425.64 396L1195 169" fill="none" stroke="white" stroke-width="3" opacity="0.52"/>
+  <path d="M324 1195V531Q324 435 426.94 401L1195 174" fill="none" stroke="url(#lf-pane-bevel)" stroke-width="5" opacity="0.22"/>
+  <path d="M328 1195V531Q328 439 427.98 405L1195 178" fill="none" stroke="white" stroke-width="3" opacity="0.26"/>
+  <path d="M92 1195V852Q92 737 219 683L1195 452V1195Z" fill="white" stroke="none" stroke-width="1" opacity="0.94"/>
+  <path d="M92 1195V852Q92 737 219 683L1195 452V1195Z" fill="url(#lf-pane-front)" stroke="none" stroke-width="1" opacity="0.76"/>
+  <path d="M92 1195V852Q92 737 219 683L1195 452V1195Z" fill="url(#lf-pane-reflection)"/>
+  <path d="M92 1195V852Q92 737 219 683L1195 452V1195Z" fill="url(#lf-pane-glint)" stroke="none" stroke-width="1" opacity="1"/>
+  <path d="M92 1195V852Q92 737 219 683L1195 452" fill="none" stroke="url(#lf-pane-bevel)" stroke-width="6" opacity="1"/>
+  <path d="M96 1195V852Q96 741 220.04 687L1195 456" fill="none" stroke="white" stroke-width="2" opacity="0.6"/>
+  <path d="M101 1195V852Q101 746 221.34 692L1195 461" fill="none" stroke="url(#lf-pane-bevel)" stroke-width="7" opacity="0.85"/>
+  <path d="M106 1195V852Q106 751 222.64 697L1195 466" fill="none" stroke="white" stroke-width="3" opacity="0.52"/>
+  <path d="M111 1195V852Q111 756 223.94 702L1195 471" fill="none" stroke="url(#lf-pane-bevel)" stroke-width="5" opacity="0.22"/>
+  <path d="M115 1195V852Q115 760 224.98 706L1195 475" fill="none" stroke="white" stroke-width="3" opacity="0.26"/>
+  <path d="M508 1195L1195 891V1195Z" fill="url(#lf-pane-back)" stroke="none" stroke-width="1" opacity="0.16"/>
+</svg>

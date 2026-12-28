@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="56 268 1130 926" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false" style="--art-outer-base:color-mix(in oklab, var(--outer-base, #bd8068) 70%, var(--primary-color, #bd8068)); --art-outer-highlight:color-mix(in oklab, var(--outer-highlight, #ffdfc6) 82%, var(--primary-color, #ffdfc6)); --art-outer-shadow:color-mix(in oklab, var(--outer-shadow, #773725) 78%, var(--primary-color, #773725))">
+  <defs>
+    <linearGradient id="lf-wave-outer" gradientUnits="userSpaceOnUse" x1="92" y1="1100" x2="1123" y2="288">
+      <stop offset="0%" stop-color="#773725" style="stop-color:var(--art-outer-shadow, #773725)"/>
+      <stop offset="13%" stop-color="#bd8068" style="stop-color:var(--art-outer-base, #bd8068)"/>
+      <stop offset="32%" stop-color="#ad6f57" style="stop-color:color-mix(in oklab, var(--art-outer-shadow, #773725) 35%, var(--art-outer-base, #bd8068))"/>
+      <stop offset="49%" stop-color="#bd8068" style="stop-color:var(--art-outer-base, #bd8068)"/>
+      <stop offset="63%" stop-color="#ffdfc6" style="stop-color:var(--art-outer-highlight, #ffdfc6)"/>
+      <stop offset="70%" stop-color="#bd8068" style="stop-color:var(--art-outer-base, #bd8068)"/>
+      <stop offset="85%" stop-color="#773725" style="stop-color:var(--art-outer-shadow, #773725)"/>
+      <stop offset="100%" stop-color="#bd8068" style="stop-color:var(--art-outer-base, #bd8068)"/>
+    </linearGradient>
+    <linearGradient id="lf-wave-inner" gradientUnits="userSpaceOnUse" x1="350" y1="1134" x2="1167" y2="600">
+      <stop offset="0%" stop-color="#450f19" style="stop-color:var(--inner-shadow, #450f19)"/>
+      <stop offset="16%" stop-color="#9e3849" style="stop-color:var(--inner-base, #9e3849)"/>
+      <stop offset="32%" stop-color="#450f19" style="stop-color:var(--inner-shadow, #450f19)"/>
+      <stop offset="53%" stop-color="#9e3849" style="stop-color:var(--inner-base, #9e3849)"/>
+      <stop offset="73%" stop-color="#450f19" style="stop-color:var(--inner-shadow, #450f19)"/>
+      <stop offset="89%" stop-color="#9e3849" style="stop-color:var(--inner-base, #9e3849)"/>
+      <stop offset="100%" stop-color="#9e3849" style="stop-color:var(--inner-base, #9e3849)"/>
+    </linearGradient>
+    <linearGradient id="lf-wave-edges" gradientUnits="userSpaceOnUse" x1="84" y1="1100" x2="1185" y2="324">
+      <stop offset="0%" stop-color="#773725" style="stop-color:var(--art-outer-shadow, #773725)"/>
+      <stop offset="22%" stop-color="#ffdfc6" style="stop-color:var(--art-outer-highlight, #ffdfc6)"/>
+      <stop offset="41%" stop-color="#bd8068" style="stop-color:var(--art-outer-base, #bd8068)"/>
+      <stop offset="63%" stop-color="#ffdfc6" style="stop-color:var(--art-outer-highlight, #ffdfc6)"/>
+      <stop offset="85%" stop-color="#bd8068" style="stop-color:var(--art-outer-base, #bd8068)"/>
+      <stop offset="100%" stop-color="#ffdfc6" style="stop-color:var(--art-outer-highlight, #ffdfc6)"/>
+    </linearGradient>
+    <linearGradient id="lf-wave-lip" gradientUnits="userSpaceOnUse" x1="340" y1="1150" x2="1185" y2="635">
+      <stop offset="0%" stop-color="#450f19" style="stop-color:var(--inner-shadow, #450f19)"/>
+      <stop offset="30%" stop-color="#ef9b98" style="stop-color:var(--inner-highlight, #ef9b98)"/>
+      <stop offset="48%" stop-color="#9e3849" style="stop-color:var(--inner-base, #9e3849)"/>
+      <stop offset="83%" stop-color="#ef9b98" style="stop-color:var(--inner-highlight, #ef9b98)"/>
+      <stop offset="100%" stop-color="#9e3849" style="stop-color:var(--inner-base, #9e3849)"/>
+    </linearGradient>
+  </defs>
+  <!-- Cubic outlines follow the upper and lower edges of the reference silhouette. -->
+  <path d="M57 1193C71 1147 86 1093 100 1056C117 1013 133 983 150 953C173 911 197 872 220 839C257 787 293 738 330 698C378 645 427 598 475 559C533 512 592 473 650 440C717 402 783 372 850 347C917 322 983 305 1050 290C1095 280 1140 277 1185 270L1185 330C1140 335 1095 337 1050 346C983 360 917 376 850 400C783 424 717 453 650 490C592 522 533 563 475 608C427 645 378 689 330 738C293 775 257 820 220 868C197 899 173 935 150 975C133 1004 117 1035 100 1074C86 1108 71 1153 57 1193Z"
+        fill="url(#lf-wave-outer)" stroke="url(#lf-wave-edges)" stroke-width="2"/>
+  <path d="M328 1193C340 1167 353 1136 365 1114C377 1093 388 1077 400 1062C425 1029 450 997 475 968C500 939 525 913 550 890C583 859 617 830 650 804C683 779 717 757 750 737C783 717 817 700 850 685C883 670 917 658 950 647C983 636 1017 627 1050 621C1095 613 1140 610 1185 604L1185 659C1140 664 1095 667 1050 675C1017 681 983 690 950 700C917 710 883 723 850 737C817 751 783 768 750 786C717 805 683 825 650 848C617 871 583 897 550 925C525 946 500 970 475 996C450 1022 425 1051 400 1081C388 1095 377 1110 365 1128C353 1147 340 1171 328 1193Z"
+        fill="url(#lf-wave-inner)" stroke="url(#lf-wave-lip)" stroke-width="2" stroke-opacity=".7"/>
+</svg>
