@@ -12,10 +12,12 @@
 from fastapi import FastAPI, Request, Form, Query, HTTPException, Depends
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from fastapi.encoders import jsonable_encoder
 import random
 
+import csv
+from io import StringIO
 
 # AI helped me with using annotated
 from typing import Annotated
@@ -50,7 +52,7 @@ from email_validator import EmailNotValidError, validate_email
 from app.models.lead import Lead
 from app.models.user import User
 from app.models.visit import Visit
-from app.crud.lead import select_all_query, search_query, count_total_leads, get_lead_id
+from app.crud.lead import select_all_query, search_query, count_total_leads, get_lead_id, select_all_execept_id_query
 from app.crud.visits import lead_visits_query, count_total_visits, count_visits_today, count_visits_week
 from app.crud.user import get_user_id_stmt, get_user_email_stmt, get_version_id_stmt
 from app.db.database import async_session
@@ -75,6 +77,32 @@ password_hash = PasswordHash((Argon2Hasher(),))
 
 
 
+
+# |------------------------------------------------------------------|
+# |---------------------- HELPERS/FUNCTIONS -------------------------|
+# |------------------------------------------------------------------|
+
+async def export_leads_csv(user_id: int):
+    async with async_session() as session:
+        result = await session.execute(select_all_execept_id_query(user_id))
+
+        #AI helped with the csv and StringIO syntax
+        with StringIO() as output:
+            writer = csv.writer(output)
+
+            # Write column names
+            writer.writerow(result.keys())
+
+            # Write database records
+            writer.writerows(result)
+
+            return Response(
+            content=output.getvalue().encode("utf-8-sig"),
+            media_type="text/csv",
+            headers={
+                "Content-Disposition": 'attachment; filename="leads.csv"'
+            }
+        )
 
 # |------------------------------------------------------------------|
 # |------------------------- VALIDATION -----------------------------|
@@ -623,3 +651,17 @@ async def history_fetch(request: Request, lead_id: int | None = Query(default=No
             status_code=503,
             detail="Service temporarily unavailable"
         )
+@app.get("/admin/export")
+async def export_leads(request: Request, user_id: int = Depends(auth_user)) -> Response:
+    if not user_id:
+        request.session["login_error"] = "Log in again"
+        return RedirectResponse(url="/admin/login", status_code=303)
+    try:
+        return await export_leads_csv(user_id)
+    except SQLAlchemyError:
+        raise HTTPException(
+            status_code=503,
+            detail="Service temporarily unavailable"
+        )
+
+

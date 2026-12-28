@@ -404,9 +404,14 @@ button {
 }
 
 #leads-toolbox {
+    height: 14vh;
+    display: flex;
+    padding: 1rem 1.25rem;
+}
+#export-toolbox {
     height: 12vh;
     display: flex;
-
+    padding: 1rem;
 }
 
 .searchbox {
@@ -565,20 +570,26 @@ button {
 }
 
 
-.button-history {
+.button-history, .button-export {
     background-color: var(--primary-color);
     padding-bottom: 6.5px;
     padding-top: 6.5px;
     padding: 6.5px 15px;
     border: 0px solid transparent;
-    border-radius: 8px;
+    border-radius: 0.7vw;
     box-shadow: 0.7px 0.92px 5.8px 0px rgba(0,0,0, 40%);
     color: var(--background-color);
     transition: transform 0.15s ease;
 }
 
-.button-history:hover {
+.button-history:hover, .button-export:hover {
     transform: translate(1px, -1px)
+}
+
+.button-export, .button-export:hover {
+    text-align: center;
+    color: var(--background-color);
+    text-decoration: none;
 }
 
 .logout {
