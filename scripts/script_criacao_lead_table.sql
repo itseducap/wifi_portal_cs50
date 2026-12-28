@@ -2,7 +2,7 @@
 
 /* CABEÇALHO 
 
-	- Projeto: Porta Wifi CS50
+	- Projeto: Portal Wifi CS50
 	- Autor: Eduardo Carvalho
     - Data: 11/08/26
     - Objetivo: Criar a tabela lead de forma reexecutável e limpa,
