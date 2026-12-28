@@ -227,16 +227,20 @@ You need to set the SECRET_KEY and DATABASE_URL for the application to work
 
 ### Create the virtual enviroment
 
+```powershell
 python -m venv .venv
+```
 
 ### Install every dependency
-
+```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
 
 ### Start the application
 
+```powershell
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
-
+```
 
 ## Disclaimer:
 
