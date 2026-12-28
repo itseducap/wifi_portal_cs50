@@ -10,6 +10,7 @@ load_dotenv()
 
 DATABASE_URL = os.getenv("DATABASE_URL")
 
+#TODO: Set echo = False when debugging is no longer necessary or app is ready for production/demo
 engine = create_async_engine(DATABASE_URL, echo = True)
 async_session = async_sessionmaker(engine, expire_on_commit=False)
 

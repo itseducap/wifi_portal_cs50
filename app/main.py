@@ -15,10 +15,16 @@ from fastapi.templating import Jinja2Templates
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.encoders import jsonable_encoder
 import random
+
+
+# AI helped me with using annotated
 from typing import Annotated
+
+# AI helped me use BaseModel for data validation
 from pydantic import BaseModel
 
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 import phonenumbers
 
 # For password hashing
@@ -26,6 +32,8 @@ from pwdlib import PasswordHash
 from pwdlib.hashers.argon2 import Argon2Hasher
 
 from sqlalchemy.exc import SQLAlchemyError, IntegrityError, OperationalError
+
+import asyncio
 
 # For Session
 import itsdangerous
@@ -47,9 +55,12 @@ from app.crud.visits import lead_visits_query, count_total_visits, count_visits_
 from app.crud.user import get_user_id_stmt, get_user_email_stmt, get_version_id_stmt
 from app.db.database import async_session
 
+load_dotenv()
+
 SECRET_KEY = os.getenv("SECRET_KEY")
 
-middleware =  [Middleware(SessionMiddleware,session_cookie="session_user", secret_key= SECRET_KEY, max_age = 3600, https_only=True)]
+#TODO: Change http_only to True when in production
+middleware =  [Middleware(SessionMiddleware,session_cookie="session_user", secret_key= SECRET_KEY, max_age = 3600, https_only=False)]
 
 if SECRET_KEY is not None:
     app = FastAPI(middleware=middleware)
@@ -60,32 +71,37 @@ templates = Jinja2Templates(directory="app/templates")
 
 password_hash = PasswordHash((Argon2Hasher(),))
 
-load_dotenv()
+
+
+
+
+
+# |------------------------------------------------------------------|
+# |------------------------- VALIDATION -----------------------------|
+# |------------------------------------------------------------------|
+
 
 def password_hashing (password):
     hash = password_hash.hash(password)
 
     return hash
 
-async def get_user_by_email(email: str):
-    async with async_session() as session:
-        result = await session.execute(get_user_email_stmt(email))
-        user = result.scalar_one_or_none()
-    return user
+# Adapted from https://pypi.org/project/email-validator/
+# Function to validate the email and normalize
+def check_and_normalize_email(email: str) -> dict:
+    try:
 
-async def get_user_by_id(id: int, version: int):
-    async with async_session() as session:
-        result = await session.execute(get_user_id_stmt(id, version))
-        user = result.scalar_one_or_none()
-    return user
+        email_info = validate_email(email, check_deliverability=False)
 
-async def get_version_by_id(id: int):
-    async with async_session() as session:
-        result = await session.execute(get_version_id_stmt(id))
-        version = result.scalar_one_or_none()
-    return version
+        email_normalized = email_info.normalized
 
-# validating phone | Chat gpt helped me understand how type hints and type annotations work
+        return {"email": email_normalized, "error": None}
+
+    except EmailNotValidError as e:
+
+        return {"email": None, "error": str(e)}
+
+# Function for validation and normalization of phonenumbers | Chat gpt helped me understand how type hints and type annotations work
 def phone_validation (phone: str) -> str | None:
 
     try:
@@ -99,9 +115,17 @@ def phone_validation (phone: str) -> str | None:
     except phonenumbers.NumberParseException:
         return None
 
+
+
+# |------------------------------------------------------------------|
+# |----------------------- AUTHENTICATION ---------------------------|
+# |------------------------------------------------------------------|
+
+
+
 # This function is going to actually get data from google auth2.0 in the future
 # For the MVP it is just a random name generator + returns true for valid
-def google_auth():
+def google_auth() -> dict:
     #lists of fake names
     first_names = ["Eduardo", "David", "Mary", "Chad", "Taylor", "Monica", "Chandler", "Ross"]
     last_names = ["Silva", "Bing", "Geller", "Green", "Tribiani", "Buffet"]
@@ -113,7 +137,24 @@ def google_auth():
     valid = True
     return ({"name": name, "email": email, "valid": valid})
 
-# TODO: change to real omada API call
+# Function to check user authorization
+async def auth_user(request: Request):
+    try:
+        user_id = request.session.get("user_id")
+        session_version = request.session.get("session_version")
+        if user_id and session_version is not None:
+            user = await get_user_by_id(user_id, session_version)
+            if user:
+                if user.is_active == True:
+                    return user_id
+        request.session.clear()
+    except SQLAlchemyError:
+        raise HTTPException (
+            status_code=503,
+            detail="Service temporarily unavailable"
+        )
+
+# TODO: change to real omada API call in the future
 def auth_lead_omada(client_params: dict):
     try:
         if client_params["clientMac"] is None or client_params["clientIp"] is None or client_params["apMac"] is None or client_params["ssidName"] is None or client_params["radioId"] is None:
@@ -128,23 +169,50 @@ def auth_lead_omada(client_params: dict):
         }
 
 
-async def auth_user(request: Request):
-    user_id = request.session.get("user_id")
-    session_version = request.session.get("session_version")
-    if user_id and session_version is not None:
-        user = await get_user_by_id(user_id, session_version)
-        if user:
-            if user.is_active == True:
-                return user_id
-    request.session.clear()
+# |------------------------------------------------------------------|
+# |----------------------- QUERY FUNCTIONS --------------------------|
+# |------------------------------------------------------------------|
 
+# Function that gets the User object using the email
+async def get_user_by_email(email: str):
+    async with async_session() as session:
+        result = await session.execute(get_user_email_stmt(email))
+        user = result.scalar_one_or_none()
+    return user
+
+# Function that gets the User object using the id
+async def get_user_by_id(id: int, version: int):
+    async with async_session() as session:
+        result = await session.execute(get_user_id_stmt(id, version))
+        user = result.scalar_one_or_none()
+    return user
+
+# Function that gets the version of the session from the database using the user id
+async def get_version_by_id(id: int):
+    async with async_session() as session:
+        try:
+            result = await session.execute(get_version_id_stmt(id))
+            version = result.scalar_one_or_none()
+        except SQLAlchemyError:
+            raise HTTPException (
+                status_code=503,
+                detail="Service temporarily unavailable"
+            )
+    return version
+
+# Function that updates de session's version in the database
 async def update_session_version(id: int, session_version:int):
     async with async_session() as session:
-        result = await session.execute(get_user_id_stmt(id, session_version))
-        user = result.scalar_one_or_none()
-        user.session_version += 1
-        await session.commit()
-
+        try:
+            result = await session.execute(get_user_id_stmt(id, session_version))
+            user = result.scalar_one_or_none()
+            user.session_version += 1
+            await session.commit()
+        except SQLAlchemyError:
+            raise HTTPException (
+                status_code=503,
+                detail="Service temporarily unavailable"
+            )
 
 
 async def create_lead (request: Request, *, google_data: dict, phone: str, user_id: int, ssid: str, mac: str, tos_accepted_at: datetime, visit_metadata: dict | None):
@@ -251,19 +319,10 @@ async def lead_visits(lead_id, user_id):
         visits = result.mappings().all()
         return visits
 
-# Adapted from https://pypi.org/project/email-validator/
-def check_and_normalize_email(email: str) -> dict:
-    try:
+# |------------------------------------------------------------------|
+# |-------------------- OPEN ROUTES/ENDPOINTS -----------------------|
+# |------------------------------------------------------------------|
 
-        email_info = validate_email(email, check_deliverability=False)
-
-        email_normalized = email_info.normalized
-
-        return {"email": email_normalized, "error": None}
-
-    except EmailNotValidError as e:
-
-        return {"email": None, "error": str(e)}
 
 # response_class tip from FastAPI documentation
 # and modification of the FastAPI example for Jinja2 templates
@@ -290,6 +349,20 @@ def home(request: Request, clientMac: str = Query(default="AA:BB:CC:DD:EE:FF", a
         name="login.html",
         context= {"client_name": client["name"], "client_subname": client["subname"], "logo": logo_path, "primary_color": client["primary_color"], "secondary_color": client["secondary_color"], "text_color": client["text-color"], "error": error}
     )
+
+@app.get("/admin/login", response_class=HTMLResponse)
+def admin_login(request: Request):
+    error = request.session.pop("login_error", None)
+    return templates.TemplateResponse(
+        request=request,
+        name="admin_login.html",
+        context= {"primary_color": "#512828", "secondary_color": "white", "text_color": "white", "error": error}
+    )
+
+
+# |------------------------------------------------------------------|
+# |--------------- AUTHENTICATION ROUTES/ENDPOINTS ------------------|
+# |------------------------------------------------------------------|
 
 # ChatGPT made this class to help with validation
 class LoginRequest(BaseModel):
@@ -379,40 +452,48 @@ async def login(request: Request, data: Annotated[LoginRequest, Form()]):
             details= "Service temporarily unavailable"
         )
 
-@app.get("/admin/login", response_class=HTMLResponse)
-def admin_login(request: Request):
-    error = request.session.pop("login_error", None)
-    return templates.TemplateResponse(
-        request=request,
-        name="admin_login.html",
-        context= {"primary_color": "#512828", "secondary_color": "white", "text_color": "white", "error": error}
-    )
-
 @app.post("/admin/login", response_class=HTMLResponse)
 async def admin_login_post(request: Request, email: str = Form(...), password: str = Form(...)):
-    # AI helped with best validation flow
-    normalized_email = check_and_normalize_email(email)
-    if normalized_email["email"]:
-        try:
-            user = await get_user_by_email(normalized_email["email"])
-            if user and password_hash.verify(password, user.password):
-                if user.is_active == True:
-                    session_version = await get_version_by_id(user.id)
-                    if session_version is not None:
-                        request.session.clear()
-                        request.session["user_id"] = user.id
-                        request.session["session_version"] = session_version
-                        # AI helped with status_code=303 to use method get
-                        return RedirectResponse(url="/dashboard", status_code=303)
-        except Exception:
-            request.session["login_error"] = "Invalid credentials"
-            return RedirectResponse(url="/admin/login", status_code=303)
-    request.session["login_error"] = "Invalid credentials"
-    return RedirectResponse(url="/admin/login", status_code=303)
+    try:
+        # AI helped optimize validation flow
+        normalized_email = check_and_normalize_email(email)
+        if normalized_email["email"]:
+            try:
+                # Get user using email
+                user = await get_user_by_email(normalized_email["email"])
+                # Verify if user exists and if the password is correct
+                if user and password_hash.verify(password, user.password):
+                    if user.is_active == True:
+                        # Get the session version
+                        session_version = await get_version_by_id(user.id)
+                        if session_version is not None:
+                            request.session.clear()
+                            request.session["user_id"] = user.id
+                            request.session["session_version"] = session_version
+                            # AI helped with status_code=303 to use method get
+                            return RedirectResponse(url="/dashboard", status_code=303)
+            except SQLAlchemyError:
+                raise
+            except Exception:
+                request.session["login_error"] = "Invalid credentials"
+                return RedirectResponse(url="/admin/login", status_code=303)
+        request.session["login_error"] = "Invalid credentials"
+        return RedirectResponse(url="/admin/login", status_code=303)
+    except SQLAlchemyError:
+        raise HTTPException(
+            status_code=503,
+            detail= "Service temporarily unavailable"
+        )
 
 
 
-# PROTECTED ROUTES/ENDPOINTS
+
+
+# |------------------------------------------------------------------|
+# |---------------- PROTECTED ROUTES/ENDPOINTS ----------------------|
+# |------------------------------------------------------------------|
+
+
 
 @app.get("/dashboard", response_class=HTMLResponse)
 async def dashboard(request: Request, user_id: int = Depends(auth_user)):
@@ -437,14 +518,18 @@ async def dashboard(request: Request, user_id: int = Depends(auth_user)):
 
 @app.post("/admin/logout", response_class=HTMLResponse)
 async def admin_logout(request: Request, user_id: int = Depends(auth_user)):
+
+    # Returns to login page in case of invalid/absent authorization
     if not user_id:
         #AI helped with status_code
-        request.session["login_error"] = "Invalid credentials"
+        request.session["login_error"] = "Log in again"
         return RedirectResponse(url="/admin/login", status_code=303)
     session_version = request.session.get("session_version")
+    # Update session version in the database
     await update_session_version(user_id, session_version)
     request.session.clear()
 
+    # Return login page
     return RedirectResponse(url="/admin/login", status_code=303)
 
 
